@@ -1,40 +1,54 @@
 # LifeRoute — Design & Architecture Decisions
 
-This document outlines the core technical, design, and architectural decisions made for the **LifeRoute** landing page.
-
----
+This document explains the main technical and design decisions made for the LifeRoute landing page.
 
 ## 1. Technology Stack
-* **Vite + React 19:** Chosen for ultra-fast Hot Module Replacement (HMR) and modular frontend construction.
-* **Tailwind CSS v4:** Selected for modern styling, using `@import "tailwindcss"` and the new `@theme` configuration to define tokens directly in CSS rather than a JS configuration file.
-* **Framer Motion:** Employed for premium scroll-linked micro-animations, staggering grid elements, and spatial transitions.
-* **Lucide React:** Standardized vector icons for lightweight interface representation.
-* **Oxlint:** Configured as the linting tool for rapid, Rust-based analysis, keeping dev loop latency to a minimum.
 
----
+* **Vite + React 19:** Used to build the website with reusable React components and fast development.
+* **Tailwind CSS v4:** Used for styling, responsive design, and maintaining consistent colors and spacing.
+* **Framer Motion:** Used for scroll-based animations, entrance effects, and small interactions.
+* **Lucide React:** Used for simple and consistent icons.
+* **Oxlint:** Used to check the code for common problems and maintain code quality.
 
-## 2. Design System & Aesthetics
-* **Identity:** Designed as a high-end, editorial, "less but better" utility rather than a noisy dashboard.
-* **Color Palette:**
-  * `Ivory` (`#F4F0E7`): Primary canvas to create an organic, warm background.
-  * `Obsidian` (`#171714`): Primary text color for sharp, readable contrast.
-  * `Sage` (`#87927A`) & `Moss` (`#5F6B54`): Semantic greens representing learning and compounding effort.
-  * `Sand` (`#DDD5C6`) & `Stone` (`#B8B0A1`): Neutral borders and secondary captions.
-* **Typography:**
-  * Display: `Outfit` for clean numbers and labels.
-  * Serif: `Playfair Display` for headlines and key italic terms, emphasizing natural flow and human intent.
-  * Body: `Plus Jakarta Sans` for body copy readability.
-* **Containers:** Thin border lines (`border-sand`) and low-opacity backgrounds (`bg-sand/10`) define sections and elements, avoiding over-nested cards and dropshadow bloat.
+## 2. Design & Visual Style
 
----
+LifeRoute is designed to feel premium, calm, and simple rather than like a typical SaaS dashboard.
 
-## 3. Architecture & Routing
-* **Single-Page Application (SPA) Structure:** The site is structured as a single continuous-scroll page partitioned into modular components: `Navbar`, `Hero` (featuring a mockup dashboard), `Trajectory` (vertical compound roadmap), `HowItWorks` (3-step methodology), `Insights` (sample analytical cards), and `FinalCTA`.
-* **Smooth Navigation:** Utilizes element-level `scrollIntoView({ behavior: 'smooth' })` triggers instead of client-side routing, ensuring an immersive, unified path.
-* **Interactive Mockups:** Features static-interactive components (like the schedule grid hover states and staggered entry charts) to demonstrate product functionality in pure frontend presentation without real backend state.
+I avoided the common blue and purple AI-style colors and chose a warm color palette:
 
----
+* **Ivory (`#F4F0E7`)** — main background
+* **Obsidian (`#171714`)** — main text and dark sections
+* **Sage (`#87927A`)** and **Moss (`#5F6B54`)** — main accent colors
+* **Sand (`#DDD5C6`)** and **Stone (`#B8B0A1`)** — borders and secondary text
+
+For typography, I used **Outfit** for UI elements, **Playfair Display** for important headings, and **Plus Jakarta Sans** for body text.
+
+I kept the design clean by using thin borders and limited shadows instead of filling the page with cards and effects.
+
+## 3. Page Structure
+
+LifeRoute is a single-page website divided into reusable React components:
+
+* Navbar
+* Hero
+* Product Preview
+* Trajectory
+* How It Works
+* Insights
+* Final CTA
+* Footer
+
+Navigation uses smooth scrolling because the website is designed as one continuous landing page rather than multiple pages.
+
+The dashboard and insights use sample data because the challenge focuses on the frontend. This allows the product concept to be demonstrated without building a backend.
 
 ## 4. Animation Strategy
-* **Staggered Entry:** Stagger timings are applied on lists (insights, steps, schedule blocks) to guide the user's eye and make the page feel alive.
-* **Scroll-Triggered Reveals:** Central trajectory elements (like the dashed spine and milestones) trigger animations only when they enter the viewport (`whileInView`) to prevent performance overhead on initial load.
+
+I kept the animations simple and purposeful.
+
+* Cards and sections appear gradually as they enter the screen.
+* Some elements use staggered animations so they appear one after another.
+* The trajectory section reveals its milestones while scrolling.
+* Hover effects provide small interactions on important UI elements.
+
+The goal was to use animation to guide the user's attention and improve the experience, rather than adding animation everywhere.
